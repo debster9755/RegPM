@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-white antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A3E;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B82F6;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-xl border border-border/50 rounded-xl;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 60px rgba(59, 130, 246, 0.05);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.15), 0 0 60px rgba(16, 185, 129, 0.05);
+  }
+}
+
+/* Markdown output styling */
+.markdown-output h3 {
+  @apply text-lg font-semibold mt-5 mb-2 text-white;
+}
+
+.markdown-output ul {
+  @apply list-disc pl-6 space-y-1 text-slate-300;
+}
+
+.markdown-output li {
+  @apply text-sm leading-relaxed;
+}
+
+.markdown-output p {
+  @apply text-sm text-slate-300 leading-relaxed mb-3;
+}
+
+.markdown-output strong {
+  @apply text-white font-semibold;
+}
+
+.markdown-output code {
+  @apply font-mono text-xs bg-surface-elevated px-1.5 py-0.5 rounded text-primary;
+}
